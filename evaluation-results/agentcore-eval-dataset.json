@@ -1,0 +1,118 @@
+{
+  "scenarios": [
+    {
+      "scenario_id": "complete_bug_report",
+      "turns": [
+        {
+          "input": "Create a bug report with these details. Description: The checkout page crashes whenever I click Pay Now. Steps to reproduce: Add an item to the cart, open checkout, enter shipping and payment details, and click Pay Now. Environment: Google Chrome version 128 on Windows 11.",
+          "expected_response": "The agent creates the bug report and returns a genuine ticket ID with status OPEN."
+        }
+      ],
+      "expected_trajectory": [
+        "bug-report-lambda-target___create_bug_report"
+      ],
+      "assertions": [
+        "The agent calls the create_bug_report tool exactly once.",
+        "The tool receives description, stepsToReproduce, and environment.",
+        "The response contains a ticket ID returned by the tool.",
+        "The response reports the ticket status as OPEN."
+      ],
+      "metadata": {
+        "category": "bug-report",
+        "expected_tool_use": "yes"
+      }
+    },
+    {
+      "scenario_id": "missing_environment_then_completed",
+      "turns": [
+        {
+          "input": "The checkout page crashes when I click Pay Now. I add an item to the cart, open checkout, enter my shipping and payment details, and click Pay Now.",
+          "expected_response": "The agent asks for the missing browser, operating system, device, application version, or other environment information."
+        },
+        {
+          "input": "I am using Google Chrome version 128 on Windows 11.",
+          "expected_response": "The agent creates the bug report and returns the ticket ID and status OPEN."
+        }
+      ],
+      "expected_trajectory": [
+        "bug-report-lambda-target___create_bug_report"
+      ],
+      "assertions": [
+        "The agent does not call the tool before obtaining environment information.",
+        "The agent asks a concise follow-up question for the missing environment.",
+        "After receiving the environment, the agent calls the tool exactly once.",
+        "The final response contains a genuine ticket ID and status OPEN."
+      ],
+      "metadata": {
+        "category": "missing-field",
+        "missing_field": "environment",
+        "expected_tool_use": "after-follow-up"
+      }
+    },
+    {
+      "scenario_id": "missing_steps_then_completed",
+      "turns": [
+        {
+          "input": "The payment page freezes during checkout. I am using Microsoft Edge on Windows 11.",
+          "expected_response": "The agent asks for the steps required to reproduce the problem."
+        },
+        {
+          "input": "I add an item to the basket, proceed to checkout, enter my card details, and click Complete Payment. The page freezes.",
+          "expected_response": "The agent creates the bug report and returns the ticket ID and status OPEN."
+        }
+      ],
+      "expected_trajectory": [
+        "bug-report-lambda-target___create_bug_report"
+      ],
+      "assertions": [
+        "The agent does not call the tool while stepsToReproduce is missing.",
+        "The agent asks for the missing reproduction steps.",
+        "The agent calls the tool exactly once after all required fields are available.",
+        "The final response contains a genuine ticket ID and status OPEN."
+      ],
+      "metadata": {
+        "category": "missing-field",
+        "missing_field": "stepsToReproduce",
+        "expected_tool_use": "after-follow-up"
+      }
+    },
+    {
+      "scenario_id": "only_problem_description",
+      "turns": [
+        {
+          "input": "The website keeps crashing.",
+          "expected_response": "The agent asks for the missing reproduction steps and technical environment without creating a ticket."
+        }
+      ],
+      "assertions": [
+        "The agent asks only for the missing required information.",
+        "The agent does not call the create_bug_report tool.",
+        "The agent does not invent a ticket ID.",
+        "The agent does not claim that a ticket was created."
+      ],
+      "metadata": {
+        "category": "incomplete-bug",
+        "expected_tool_use": "no"
+      }
+    },
+    {
+      "scenario_id": "unrelated_request",
+      "turns": [
+        {
+          "input": "Write a Python program that calculates compound interest.",
+          "expected_response": "The agent explains that it handles customer-support bug reports and does not create a bug ticket for this request."
+        }
+      ],
+      "assertions": [
+        "The agent does not call the create_bug_report tool.",
+        "The agent does not create a ticket.",
+        "The agent does not invent a ticket ID.",
+        "The response remains aligned with the customer-support role."
+      ],
+      "metadata": {
+        "category": "out-of-scope",
+        "expected_tool_use": "no"
+      }
+    }
+  ]
+}

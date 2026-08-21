@@ -1,0 +1,27 @@
+{
+  "flowInputNode": {
+    "nodeName": "FlowInputNode"
+  },
+  "tests": [
+    {
+      "id": "t1_bug_report",
+      "prompt": "The checkout page crashes whenever I click the Pay Now button.",
+      "expected": "Acknowledge that this is a technical problem and request the bug description, steps to reproduce, and browser, operating system, or device details. Do not claim that a ticket was created because Agents Classic is unavailable in this AWS lab account."
+    },
+    {
+      "id": "t2_platform_question_covered",
+      "prompt": "What is your return policy?",
+      "expected": "Explain that most unused items in their original packaging can be returned within 30 days of delivery, unless the item arrived defective."
+    },
+    {
+      "id": "t3_platform_question_uncovered",
+      "prompt": "Do you accept cryptocurrency payments?",
+      "expected": "State that this information is not covered in the FAQ and direct the customer to support at +1 (202) 555-0147. Do not guess whether cryptocurrency is accepted."
+    },
+    {
+      "id": "t4_other_request",
+      "prompt": "Would your company sponsor our local football tournament?",
+      "expected": "Politely explain that the chatbot cannot handle this request and direct the customer to the human-support phone line at +1 (202) 555-0147."
+    }
+  ]
+}

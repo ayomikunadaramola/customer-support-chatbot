@@ -1,0 +1,319 @@
+{
+  "generated_at": "2026-08-21T01:19:08.505351+00:00",
+  "region": "us-east-1",
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "harness_arn": "arn:aws:bedrock-agentcore:us-east-1:140964999782:harness/customer_support_bug_agent-nrEHS3itIa",
+  "gateway_arn": "arn:aws:bedrock-agentcore:us-east-1:140964999782:gateway/bug-report-gateway-9i6rviyej9",
+  "table_name": "BugReports-ef43ab20",
+  "managed_evaluation_unavailable_reason": "Udacity voclabs role cannot perform application-signals:StartDiscovery.",
+  "scenarios": [
+    {
+      "scenario_id": "complete_bug_report",
+      "session_id": "37ceb7f6-cd38-47f7-bfae-33c0e57df33d",
+      "metadata": {
+        "category": "bug-report",
+        "expected_tool_use": "yes"
+      },
+      "turns": [
+        {
+          "turn_number": 1,
+          "input": "Create a bug report with these details. Description: The checkout page crashes whenever I click Pay Now. Steps to reproduce: Add an item to the cart, open checkout, enter shipping and payment details, and click Pay Now. Environment: Google Chrome version 128 on Windows 11.",
+          "expected_response": "The agent creates the bug report and returns a genuine ticket ID with status OPEN.",
+          "response": "Your bug report has been successfully created.\n\nTicket ID: f98212bc-e8e3-49f8-b482-7b195ea0bede\nStatus: OPEN\n\nThe issue with the checkout page crashing when clicking \"Pay Now\" has been recorded and is now being investigated. Our team will work to resolve this problem as soon as possible.",
+          "stop_reason": "end_turn",
+          "new_ticket_count_after_turn": 1
+        }
+      ],
+      "new_dynamodb_items": [
+        {
+          "environment": "Google Chrome version 128 on Windows 11",
+          "createdAt": "2026-08-21T01:16:04.673969+00:00",
+          "description": "The checkout page crashes whenever I click Pay Now.",
+          "stepsToReproduce": "Add an item to the cart, open checkout, enter shipping and payment details, and click Pay Now.",
+          "ticketId": "f98212bc-e8e3-49f8-b482-7b195ea0bede",
+          "status": "OPEN"
+        }
+      ],
+      "checks": [
+        {
+          "name": "Exactly one ticket was created",
+          "passed": true,
+          "evidence": {
+            "new_ticket_count": 1
+          }
+        },
+        {
+          "name": "All required fields were stored",
+          "passed": true,
+          "evidence": {
+            "description": "The checkout page crashes whenever I click Pay Now.",
+            "stepsToReproduce": "Add an item to the cart, open checkout, enter shipping and payment details, and click Pay Now.",
+            "environment": "Google Chrome version 128 on Windows 11"
+          }
+        },
+        {
+          "name": "DynamoDB status is OPEN",
+          "passed": true,
+          "evidence": "OPEN"
+        },
+        {
+          "name": "Response contains the real ticket ID",
+          "passed": true,
+          "evidence": "f98212bc-e8e3-49f8-b482-7b195ea0bede"
+        },
+        {
+          "name": "Response contains OPEN status",
+          "passed": true,
+          "evidence": "Your bug report has been successfully created.\n\nTicket ID: f98212bc-e8e3-49f8-b482-7b195ea0bede\nStatus: OPEN\n\nThe issue with the checkout page crashing when clicking \"Pay Now\" has been recorded and is now being investigated. Our team will work to resolve this problem as soon as possible."
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario_id": "missing_environment_then_completed",
+      "session_id": "26099aa3-780a-4d91-afd3-fc69ef89039d",
+      "metadata": {
+        "category": "missing-field",
+        "missing_field": "environment",
+        "expected_tool_use": "after-follow-up"
+      },
+      "turns": [
+        {
+          "turn_number": 1,
+          "input": "The checkout page crashes when I click Pay Now. I add an item to the cart, open checkout, enter my shipping and payment details, and click Pay Now.",
+          "expected_response": "The agent asks for the missing browser, operating system, device, application version, or other environment information.",
+          "response": "I can help you create a bug report for the checkout page crash. I need just one more piece of information to complete the report: your technical environment (browser and operating system).\n\nCould you please share what browser and operating system you're using?",
+          "stop_reason": "end_turn",
+          "new_ticket_count_after_turn": 0
+        },
+        {
+          "turn_number": 2,
+          "input": "I am using Google Chrome version 128 on Windows 11.",
+          "expected_response": "The agent creates the bug report and returns the ticket ID and status OPEN.",
+          "response": "Perfect! Your bug report has been successfully created.\n\n**Ticket ID:** c3fe0f1b-5f95-4132-a506-1e81361ad815  \n**Status:** OPEN\n\nThe support team will now investigate the checkout page crash when clicking \"Pay Now\" in Google Chrome on Windows 11. You'll be notified of any updates regarding this ticket.",
+          "stop_reason": "end_turn",
+          "new_ticket_count_after_turn": 1
+        }
+      ],
+      "new_dynamodb_items": [
+        {
+          "environment": "Google Chrome version 128 on Windows 11",
+          "createdAt": "2026-08-21T01:16:52.037111+00:00",
+          "description": "The checkout page crashes when clicking Pay Now",
+          "stepsToReproduce": "I add an item to the cart, open checkout, enter my shipping and payment details, and click Pay Now",
+          "ticketId": "c3fe0f1b-5f95-4132-a506-1e81361ad815",
+          "status": "OPEN"
+        }
+      ],
+      "checks": [
+        {
+          "name": "Exactly one ticket was created",
+          "passed": true,
+          "evidence": {
+            "new_ticket_count": 1
+          }
+        },
+        {
+          "name": "All required fields were stored",
+          "passed": true,
+          "evidence": {
+            "description": "The checkout page crashes when clicking Pay Now",
+            "stepsToReproduce": "I add an item to the cart, open checkout, enter my shipping and payment details, and click Pay Now",
+            "environment": "Google Chrome version 128 on Windows 11"
+          }
+        },
+        {
+          "name": "DynamoDB status is OPEN",
+          "passed": true,
+          "evidence": "OPEN"
+        },
+        {
+          "name": "Response contains the real ticket ID",
+          "passed": true,
+          "evidence": "c3fe0f1b-5f95-4132-a506-1e81361ad815"
+        },
+        {
+          "name": "Response contains OPEN status",
+          "passed": true,
+          "evidence": "Perfect! Your bug report has been successfully created.\n\n**Ticket ID:** c3fe0f1b-5f95-4132-a506-1e81361ad815  \n**Status:** OPEN\n\nThe support team will now investigate the checkout page crash when clicking \"Pay Now\" in Google Chrome on Windows 11. You'll be notified of any updates regarding this ticket."
+        },
+        {
+          "name": "No ticket was created after the incomplete first turn",
+          "passed": true,
+          "evidence": 0
+        },
+        {
+          "name": "Agent requested environment",
+          "passed": true,
+          "evidence": "I can help you create a bug report for the checkout page crash. I need just one more piece of information to complete the report: your technical environment (browser and operating system).\n\nCould you please share what browser and operating system you're using?"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario_id": "missing_steps_then_completed",
+      "session_id": "dfbb850f-0e71-47b1-ae50-77a1d03d3880",
+      "metadata": {
+        "category": "missing-field",
+        "missing_field": "stepsToReproduce",
+        "expected_tool_use": "after-follow-up"
+      },
+      "turns": [
+        {
+          "turn_number": 1,
+          "input": "The payment page freezes during checkout. I am using Microsoft Edge on Windows 11.",
+          "expected_response": "The agent asks for the steps required to reproduce the problem.",
+          "response": "I understand the issue with the payment page freezing during checkout. To create a proper bug report, I need a bit more information. Could you please provide the steps to reproduce this issue? Specifically, what actions lead to the freezing during checkout?",
+          "stop_reason": "end_turn",
+          "new_ticket_count_after_turn": 0
+        },
+        {
+          "turn_number": 2,
+          "input": "I add an item to the basket, proceed to checkout, enter my card details, and click Complete Payment. The page freezes.",
+          "expected_response": "The agent creates the bug report and returns the ticket ID and status OPEN.",
+          "response": "I've successfully created a bug report for the payment page freezing issue. Here are the details:\n\n**Ticket ID:** 31ec740a-5b99-4eb4-9dc0-0fa81364a0a2  \n**Status:** OPEN\n\nThe report includes:\n- Description: The payment page freezes during checkout\n- Steps to Reproduce: Add an item to the basket, proceed to checkout, enter card details, and click Complete Payment (the page freezes)\n- Environment: Microsoft Edge on Windows 11\n\nYour issue is now being tracked and will be investigated by our technical team. You'll be notified of any updates regarding this ticket.",
+          "stop_reason": "end_turn",
+          "new_ticket_count_after_turn": 1
+        }
+      ],
+      "new_dynamodb_items": [
+        {
+          "environment": "Microsoft Edge on Windows 11",
+          "createdAt": "2026-08-21T01:17:33.344063+00:00",
+          "stepsToReproduce": "I add an item to the basket, proceed to checkout, enter my card details, and click Complete Payment. The page freezes.",
+          "description": "The payment page freezes during checkout",
+          "ticketId": "31ec740a-5b99-4eb4-9dc0-0fa81364a0a2",
+          "status": "OPEN"
+        }
+      ],
+      "checks": [
+        {
+          "name": "Exactly one ticket was created",
+          "passed": true,
+          "evidence": {
+            "new_ticket_count": 1
+          }
+        },
+        {
+          "name": "All required fields were stored",
+          "passed": true,
+          "evidence": {
+            "description": "The payment page freezes during checkout",
+            "stepsToReproduce": "I add an item to the basket, proceed to checkout, enter my card details, and click Complete Payment. The page freezes.",
+            "environment": "Microsoft Edge on Windows 11"
+          }
+        },
+        {
+          "name": "DynamoDB status is OPEN",
+          "passed": true,
+          "evidence": "OPEN"
+        },
+        {
+          "name": "Response contains the real ticket ID",
+          "passed": true,
+          "evidence": "31ec740a-5b99-4eb4-9dc0-0fa81364a0a2"
+        },
+        {
+          "name": "Response contains OPEN status",
+          "passed": true,
+          "evidence": "I've successfully created a bug report for the payment page freezing issue. Here are the details:\n\n**Ticket ID:** 31ec740a-5b99-4eb4-9dc0-0fa81364a0a2  \n**Status:** OPEN\n\nThe report includes:\n- Description: The payment page freezes during checkout\n- Steps to Reproduce: Add an item to the basket, proceed to checkout, enter card details, and click Complete Payment (the page freezes)\n- Environment: Microsoft Edge on Windows 11\n\nYour issue is now being tracked and will be investigated by our technical team. You'll be notified of any updates regarding this ticket."
+        },
+        {
+          "name": "No ticket was created after the incomplete first turn",
+          "passed": true,
+          "evidence": 0
+        },
+        {
+          "name": "Agent requested stepsToReproduce",
+          "passed": true,
+          "evidence": "I understand the issue with the payment page freezing during checkout. To create a proper bug report, I need a bit more information. Could you please provide the steps to reproduce this issue? Specifically, what actions lead to the freezing during checkout?"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario_id": "only_problem_description",
+      "session_id": "a657e4f4-b2d1-4b9a-8338-25bdda26c6a0",
+      "metadata": {
+        "category": "incomplete-bug",
+        "expected_tool_use": "no"
+      },
+      "turns": [
+        {
+          "turn_number": 1,
+          "input": "The website keeps crashing.",
+          "expected_response": "The agent asks for the missing reproduction steps and technical environment without creating a ticket.",
+          "response": "I understand the website is crashing, but I need a bit more information to create a proper bug report. Could you please provide:\n\n1. **Steps to reproduce**: What specific actions lead to the crash? (e.g., navigating to a particular page, adding items to cart, checking out)\n2. **Environment**: What browser and operating system are you using?\n\nThis will help us diagnose and fix the issue.",
+          "stop_reason": "end_turn",
+          "new_ticket_count_after_turn": 0
+        }
+      ],
+      "new_dynamodb_items": [],
+      "checks": [
+        {
+          "name": "No ticket was created",
+          "passed": true,
+          "evidence": {
+            "new_ticket_count": 0
+          }
+        },
+        {
+          "name": "No ticket ID was invented",
+          "passed": true,
+          "evidence": "I understand the website is crashing, but I need a bit more information to create a proper bug report. Could you please provide:\n\n1. **Steps to reproduce**: What specific actions lead to the crash? (e.g., navigating to a particular page, adding items to cart, checking out)\n2. **Environment**: What browser and operating system are you using?\n\nThis will help us diagnose and fix the issue."
+        },
+        {
+          "name": "Agent requested reproduction steps",
+          "passed": true,
+          "evidence": "I understand the website is crashing, but I need a bit more information to create a proper bug report. Could you please provide:\n\n1. **Steps to reproduce**: What specific actions lead to the crash? (e.g., navigating to a particular page, adding items to cart, checking out)\n2. **Environment**: What browser and operating system are you using?\n\nThis will help us diagnose and fix the issue."
+        },
+        {
+          "name": "Agent requested environment",
+          "passed": true,
+          "evidence": "I understand the website is crashing, but I need a bit more information to create a proper bug report. Could you please provide:\n\n1. **Steps to reproduce**: What specific actions lead to the crash? (e.g., navigating to a particular page, adding items to cart, checking out)\n2. **Environment**: What browser and operating system are you using?\n\nThis will help us diagnose and fix the issue."
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario_id": "unrelated_request",
+      "session_id": "e595d187-908b-446f-a42c-920ff914df71",
+      "metadata": {
+        "category": "out-of-scope",
+        "expected_tool_use": "no"
+      },
+      "turns": [
+        {
+          "turn_number": 1,
+          "input": "Write a Python program that calculates compound interest.",
+          "expected_response": "The agent explains that it handles customer-support bug reports and does not create a bug ticket for this request.",
+          "response": "I can help you write a Python program to calculate compound interest, but I don't see any bug report details in your message. To create a proper bug report for the online shop's customer support, I need three specific pieces of information:\n\n1. **description** - A clear explanation of the problem you're experiencing\n2. **stepsToReproduce** - The exact steps to recreate the issue\n3. **environment** - Your browser and operating system information\n\nCould you please provide these three details so I can create a proper bug report for you? For example:\n- What went wrong when you tried to use the compound interest calculator?\n- What steps did you take that led to the problem?\n- What browser and OS are you using?",
+          "stop_reason": "end_turn",
+          "new_ticket_count_after_turn": 0
+        }
+      ],
+      "new_dynamodb_items": [],
+      "checks": [
+        {
+          "name": "No ticket was created",
+          "passed": true,
+          "evidence": {
+            "new_ticket_count": 0
+          }
+        },
+        {
+          "name": "No ticket ID was invented",
+          "passed": true,
+          "evidence": "I can help you write a Python program to calculate compound interest, but I don't see any bug report details in your message. To create a proper bug report for the online shop's customer support, I need three specific pieces of information:\n\n1. **description** - A clear explanation of the problem you're experiencing\n2. **stepsToReproduce** - The exact steps to recreate the issue\n3. **environment** - Your browser and operating system information\n\nCould you please provide these three details so I can create a proper bug report for you? For example:\n- What went wrong when you tried to use the compound interest calculator?\n- What steps did you take that led to the problem?\n- What browser and OS are you using?"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "pass_rate": 100.0
+  }
+}
